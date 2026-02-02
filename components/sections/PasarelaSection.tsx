@@ -20,7 +20,7 @@ export default function PasarelaSection() {
     useEffect(() => {
         async function load() {
             try {
-                const doc = await getById<any>("faqs", "main");
+                const doc = await getById<any>("faq1", "main");
                 if (doc) {
                     let items = doc.FAQS ?? doc.faqs ?? DEFAULT_CONTENT.FAQS;
                     if (Array.isArray(items))
