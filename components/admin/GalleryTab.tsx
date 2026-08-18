@@ -5,6 +5,7 @@ import { db } from "@/services/firebase/client";
 import { doc, getDoc, setDoc } from "firebase/firestore";
 import toast from "react-hot-toast";
 import { uploadImageFile, uploadVideoFile } from "@/services/cloudinary";
+import { toHttpsUrl } from "@/lib/media";
 
 type Resource = {
     id: string;
@@ -292,13 +293,13 @@ export default function GalleryTab() {
                             {r.type === "image" && r.src ? (
                                 // eslint-disable-next-line @next/next/no-img-element
                                 <img
-                                    src={r.src}
+                                    src={toHttpsUrl(r.src)}
                                     alt={r.title || ""}
                                     className="object-cover w-full h-full"
                                 />
                             ) : r.type === "video" && r.src ? (
                                 <video
-                                    src={r.src}
+                                    src={toHttpsUrl(r.src)}
                                     className="w-full h-full object-cover"
                                     muted
                                 />

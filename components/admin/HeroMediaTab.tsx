@@ -5,6 +5,7 @@ import { db } from "@/services/firebase/client";
 import { doc, getDoc, setDoc } from "firebase/firestore";
 import toast from "react-hot-toast";
 import { uploadVideoFile, uploadImageFile } from "@/services/cloudinary";
+import { toHttpsUrl } from "@/lib/media";
 
 export default function HeroMediaTab() {
     const [hero, setHero] = useState<any>({ ...(DEFAULT_CONTENT.HERO || {}) });
@@ -91,7 +92,7 @@ export default function HeroMediaTab() {
                 <div className="mt-2">
                     {hero?.videoSrc ? (
                         <video
-                            src={hero.videoSrc}
+                            src={toHttpsUrl(hero.videoSrc)}
                             className="max-h-48 rounded"
                             controls
                         />

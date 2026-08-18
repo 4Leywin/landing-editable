@@ -5,6 +5,7 @@ import { db } from "@/services/firebase/client";
 import { doc, getDoc, setDoc } from "firebase/firestore";
 import toast from "react-hot-toast";
 import { uploadImageFile, uploadVideoFile } from "@/services/cloudinary";
+import { toHttpsUrl } from "@/lib/media";
 
 export default function Faq2MediaTab() {
     const [media, setMedia] = useState<any>({
@@ -78,13 +79,13 @@ export default function Faq2MediaTab() {
                         media.type === "image" ? (
                             // eslint-disable-next-line @next/next/no-img-element
                             <img
-                                src={media.src}
+                                src={toHttpsUrl(media.src)}
                                 alt={media.alt || "media"}
                                 className="max-h-48 rounded"
                             />
                         ) : (
                             <video
-                                src={media.src}
+                                src={toHttpsUrl(media.src)}
                                 className="max-h-48 rounded"
                                 controls
                             />

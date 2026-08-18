@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef } from "react";
+import { toHttpsUrl } from "@/lib/media";
 
 interface HeroClientProps {
     videoSrc?: string;
@@ -34,7 +35,7 @@ function HeroVideo({ videoSrc }: { videoSrc: string }) {
                 {...({ fetchPriority: "high" } as any)}
                 preload="auto"
             >
-                <source src={videoSrc} type="video/mp4" />
+                <source src={toHttpsUrl(videoSrc)} type="video/mp4" />
             </video>
             {/* Botón de volumen */}
             <button
@@ -101,7 +102,7 @@ export default function HeroClient({
                     ) : (
                         <img
                             src={
-                                image ||
+                                toHttpsUrl(image) ||
                                 "/placeholder.svg?height=720&width=1280"
                             }
                             alt={title || "hero"}

@@ -7,6 +7,7 @@ import {
     GALLERY_CONTENT as GALLERY_CONTENT_FALLBACK,
 } from "../lib/content";
 import { getById } from "@/services/firebase/content";
+import { toHttpsUrl } from "@/lib/media";
 
 // ==================== TIPOS ====================
 interface ResourceItem {
@@ -579,7 +580,7 @@ export default function Gallery() {
 
     // Filtrar recursos activos
     const visibleResources = resources
-        .map((r, i) => ({ ...r, _idx: i }))
+        .map((r, i) => ({ ...r, src: toHttpsUrl(r.src), _idx: i }))
         .filter((r) => r.active !== false);
 
     return (

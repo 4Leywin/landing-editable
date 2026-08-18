@@ -3,6 +3,7 @@
 import { useInView } from "react-intersection-observer";
 import { useEffect, useState } from "react";
 import { getById } from "@/services/firebase/content";
+import { toHttpsUrl } from "@/lib/media";
 
 export default function Therapists() {
     const { ref, inView } = useInView({ threshold: 0.2, triggerOnce: true });
@@ -71,7 +72,7 @@ export default function Therapists() {
                         >
                             <div className="relative overflow-hidden rounded-lg mb-4 h-96 bg-accent">
                                 <img
-                                    src={therapist.image || "/placeholder.svg"}
+                                    src={toHttpsUrl(therapist.image) || "/placeholder.svg"}
                                     alt={therapist.name}
                                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                 />

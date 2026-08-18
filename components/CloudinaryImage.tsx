@@ -1,5 +1,6 @@
 // components/CloudinaryImage.tsx
 import Image from "next/image";
+import { toHttpsUrl } from "@/lib/media";
 
 interface CloudinaryImageProps {
     src: string; // URL completa de Cloudinary (https://res.cloudinary.com/...)
@@ -29,9 +30,10 @@ export default function CloudinaryImage({
     priority = false,
 }: CloudinaryImageProps) {
     // Inserta f_auto y q_auto automáticamente si no están en la URL
-    const optimizedSrc = src.includes("/upload/")
-        ? src.replace("/upload/", "/upload/f_auto,q_auto/")
-        : src;
+    const normalized = toHttpsUrl(src);
+    const optimizedSrc = normalized.includes("/upload/")
+        ? normalized.replace("/upload/", "/upload/f_auto,q_auto/")
+        : normalized;
 
     return (
         <Image

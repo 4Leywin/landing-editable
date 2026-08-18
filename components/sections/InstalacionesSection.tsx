@@ -5,6 +5,7 @@ import { useInView } from "react-intersection-observer";
 import { useRef } from "react";
 
 import DEFAULT_CONTENT from "../../lib/content";
+import { toHttpsUrl } from "@/lib/media";
 
 export default function InstalacionesSection() {
     const { ref, inView } = useInView({ threshold: 0.15, triggerOnce: true });
@@ -43,11 +44,11 @@ export default function InstalacionesSection() {
                 const m = mdoc?.MEDIA ?? DEFAULT_CONTENT.FAQ2_MEDIA;
                 setMedia(m);
                 if (m?.type === "video") {
-                    setVideoSrc(m.src || "");
+                    setVideoSrc(toHttpsUrl(m.src));
                     setPosterSrc("/placeholder.jpg");
                 } else if (m?.type === "image") {
                     setVideoSrc("");
-                    setPosterSrc(m.src || "/placeholder.jpg");
+                    setPosterSrc(toHttpsUrl(m.src) || "/placeholder.jpg");
                 }
             } catch (err) {
                 setMedia(DEFAULT_CONTENT.FAQ2_MEDIA);
@@ -67,16 +68,16 @@ export default function InstalacionesSection() {
                 // mobile: if media is image, show as poster; if video and mobile, try not to autoplay
                 if (media?.type === "image") {
                     setVideoSrc("");
-                    setPosterSrc(media.src || "/placeholder.jpg");
+                    setPosterSrc(toHttpsUrl(media.src) || "/placeholder.jpg");
                 }
             } else {
                 // desktop
                 if (media?.type === "video") {
-                    setVideoSrc(media.src || "");
+                    setVideoSrc(toHttpsUrl(media.src));
                     setPosterSrc("/placeholder.jpg");
                 } else if (media?.type === "image") {
                     setVideoSrc("");
-                    setPosterSrc(media.src || "/placeholder.jpg");
+                    setPosterSrc(toHttpsUrl(media.src) || "/placeholder.jpg");
                 }
             }
         }

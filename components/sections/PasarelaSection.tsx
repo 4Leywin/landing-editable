@@ -3,6 +3,7 @@ import React, { useEffect, useState, useRef } from "react";
 import { getById } from "@/services/firebase/content";
 import { useInView } from "react-intersection-observer";
 import DEFAULT_CONTENT from "../../lib/content";
+import { toHttpsUrl } from "@/lib/media";
 
 export default function PasarelaSection() {
     const { ref, inView } = useInView({ threshold: 0.15, triggerOnce: true });
@@ -38,11 +39,11 @@ export default function PasarelaSection() {
                 const m = mdoc?.MEDIA ?? DEFAULT_CONTENT.FAQ1_MEDIA;
                 setMedia(m);
                 if (m?.type === "video") {
-                    setVideoSrc(m.src || "");
+                    setVideoSrc(toHttpsUrl(m.src));
                     setPosterSrc("/placeholder.jpg");
                 } else if (m?.type === "image") {
                     setVideoSrc("");
-                    setPosterSrc(m.src || "/placeholder.jpg");
+                    setPosterSrc(toHttpsUrl(m.src) || "/placeholder.jpg");
                 }
             } catch (err) {
                 setMedia(DEFAULT_CONTENT.FAQ1_MEDIA);
@@ -61,15 +62,15 @@ export default function PasarelaSection() {
             if (mobile) {
                 if (media?.type === "image") {
                     setVideoSrc("");
-                    setPosterSrc(media.src || "/placeholder.jpg");
+                    setPosterSrc(toHttpsUrl(media.src) || "/placeholder.jpg");
                 }
             } else {
                 if (media?.type === "video") {
-                    setVideoSrc(media.src || "");
+                    setVideoSrc(toHttpsUrl(media.src));
                     setPosterSrc("/placeholder.jpg");
                 } else if (media?.type === "image") {
                     setVideoSrc("");
-                    setPosterSrc(media.src || "/placeholder.jpg");
+                    setPosterSrc(toHttpsUrl(media.src) || "/placeholder.jpg");
                 }
             }
         }
